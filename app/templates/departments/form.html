@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}{{ "Add" if mode == "add" else "Edit" }} department{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ "Add department" if mode == "add" else "Edit department" }}</h1>
+<div class="card shadow-sm"><div class="card-body">
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ field("name", "Department name", form, errors, extra='maxlength="100"') }}
+  {{ field("description", "Description", form, errors, required=false, extra='maxlength="255"') }}
+  <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Save</button>
+  <a class="btn btn-link" href="{{ url_for('departments.list_departments') }}">Cancel</a>
+</form>
+</div></div>
+{% endblock %}

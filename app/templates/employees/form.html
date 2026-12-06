@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}{{ "Add" if mode == "add" else "Edit" }} employee{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ "Add employee" if mode == "add" else "Edit employee" }}</h1>
+<div class="card shadow-sm"><div class="card-body">
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="row">
+    <div class="col-md-4">{{ field("employee_code", "Employee ID", form, errors, extra='placeholder="EMP001" maxlength="20"') }}</div>
+    <div class="col-md-8">{{ field("name", "Employee name", form, errors, extra='maxlength="100"') }}</div>
+    <div class="col-md-6">{{ field("email", "Email", form, errors, type="email", extra='maxlength="150"') }}</div>
+    <div class="col-md-6">{{ field("phone", "Phone number", form, errors, type="tel", extra='placeholder="+91 98765 43210"') }}</div>
+    <div class="col-md-6 mb-3">
+      <label for="department_id" class="form-label">Department <span class="text-danger">*</span></label>
+      <select id="department_id" name="department_id" class="form-select {% if errors.department_id %}is-invalid{% endif %}" required>
+        <option value="">Choose...</option>
+        {% for d in departments %}<option value="{{ d.id }}" {% if form.get('department_id')|string == d.id|string %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+      </select>
+      {% if errors.department_id %}<div class="invalid-feedback">{{ errors.department_id }}</div>{% endif %}
+    </div>
+    <div class="col-md-6">{{ field("designation", "Designation", form, errors, extra='maxlength="100"') }}</div>
+    <div class="col-md-6">{{ field("salary", "Salary (₹)", form, errors, type="number", extra='min="0" step="0.01"') }}</div>
+    <div class="col-md-6">{{ field("joining_date", "Joining date", form, errors, type="date") }}</div>
+  </div>
+  <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Save</button>
+  <a class="btn btn-link" href="{{ url_for('employees.detail', emp_id=emp_id) if mode == 'edit' else url_for('employees.list_employees') }}">Cancel</a>
+</form>
+</div></div>
+{% endblock %}

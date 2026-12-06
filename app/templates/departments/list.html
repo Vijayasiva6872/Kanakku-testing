@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import delete_button %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Departments</h1>
+  <a href="{{ url_for('departments.add_department') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add department</a>
+</div>
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr><th>Name</th><th>Description</th><th class="text-center">Employees</th><th></th></tr></thead>
+    <tbody>
+    {% for d in departments %}
+      <tr>
+        <td class="fw-semibold">{{ d.name }}</td>
+        <td class="text-muted">{{ d.description or "" }}</td>
+        <td class="text-center"><a href="{{ url_for('employees.list_employees', department=d.id) }}">{{ d.employee_count }}</a></td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('departments.edit_department', dept_id=d.id) }}"><i class="bi bi-pencil"></i></a>
+          {{ delete_button(url_for('departments.delete_department', dept_id=d.id), 'Delete this department?') }}
+        </td>
+      </tr>
+    {% else %}<tr><td colspan="4" class="text-center text-muted py-4">No departments yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

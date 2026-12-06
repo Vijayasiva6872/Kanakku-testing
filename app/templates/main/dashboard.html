@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Dashboard</h1>
+<div class="row g-3 mb-4">
+  {% set cards = [
+    ("Employees", stats.total_employees, "bi-people", "primary"),
+    ("Departments", stats.total_departments, "bi-diagram-3", "success"),
+    ("Average salary", "₹{:,.0f}".format(stats.avg_salary|float), "bi-cash-stack", "warning"),
+    ("Joined in last 30 days", stats.new_joiners, "bi-person-plus", "info")] %}
+  {% for label, value, icon, color in cards %}
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small"><i class="bi {{ icon }} text-{{ color }}"></i> {{ label }}</div>
+        <div class="fs-3 fw-semibold">{{ value }}</div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Employees by department</div>
+      <ul class="list-group list-group-flush">
+        {% for d in by_department %}
+        <li class="list-group-item d-flex justify-content-between">{{ d.name }}<span class="badge text-bg-primary rounded-pill">{{ d.total }}</span></li>
+        {% else %}<li class="list-group-item text-muted">No departments yet.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold d-flex justify-content-between">Recently added
+        <a href="{{ url_for('employees.add_employee') }}" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i> Add employee</a></div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Joined</th></tr></thead>
+          <tbody>
+          {% for e in recent %}
+            <tr><td>{{ e.employee_code }}</td><td><a href="{{ url_for('employees.detail', emp_id=e.id) }}">{{ e.name }}</a></td>
+                <td>{{ e.department }}</td><td>{{ e.joining_date }}</td></tr>
+          {% else %}<tr><td colspan="4" class="text-muted">No employees yet.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

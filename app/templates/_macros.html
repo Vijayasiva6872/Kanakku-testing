@@ -1,0 +1,15 @@
+{% macro field(name, label, form, errors, type="text", required=true, extra="") %}
+<div class="mb-3">
+  <label for="{{ name }}" class="form-label">{{ label }}{% if required %} <span class="text-danger">*</span>{% endif %}</label>
+  <input type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ form.get(name, '') if form.get(name) is not none else '' }}"
+         class="form-control {% if errors.get(name) %}is-invalid{% endif %}" {% if required %}required{% endif %} {{ extra|safe }}>
+  {% if errors.get(name) %}<div class="invalid-feedback">{{ errors[name] }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro delete_button(action, message) %}
+<form method="post" action="{{ action }}" class="d-inline" onsubmit="return confirm('{{ message }}');">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+</form>
+{% endmacro %}
