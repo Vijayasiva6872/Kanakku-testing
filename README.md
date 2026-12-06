@@ -1,6 +1,6 @@
 # Employee Management System (Flask + MySQL)
 
-A two-tier web app: **Flask** (Python) shows the pages, **MySQL 8.0** stores the data.
+A two-tier web app: **Flask** (Python) shows the pages, **MySQL 8.4** stores the data.
 Admin login, dashboard, employees (add / list / search / details / edit / delete), departments, logout.
 
 ## Folder structure (what each file does)
@@ -26,7 +26,7 @@ employee-management-system/
 ├── run.py                   start on your own computer (reads .env)
 ├── wsgi.py                  start point for Gunicorn inside Docker
 ├── Dockerfile               builds the app image (Python 3.12, Gunicorn, non-root user, health check)
-├── docker-compose.yml       local testing only: app + MySQL 8.0 together
+├── docker-compose.yml       local testing only: app + MySQL 8.4 together
 ├── requirements.txt         Python packages
 ├── .env.example             sample settings (copy to .env; .env is never committed)
 ├── .gitignore / .dockerignore  keep secrets and junk out of GitHub and the image

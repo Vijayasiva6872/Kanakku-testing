@@ -1,4 +1,4 @@
--- Employee Management System - MySQL 8.0 schema
+-- Employee Management System - MySQL 8.4 schema
 -- The database employee_db is created by RDS ("Initial database name") or by:
 --   CREATE DATABASE IF NOT EXISTS employee_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 -- Run this file with:  mysql -h <host> -u <user> -p employee_db < database/schema.sql
