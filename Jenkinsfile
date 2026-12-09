@@ -12,6 +12,12 @@ pipeline {
         TAG      = "${env.BUILD_NUMBER}" // every build gets its own image tag
     }
 
+    // Jenkins checks GitHub every 2 minutes and builds when main has a new commit.
+    // (No inbound firewall rule for GitHub is needed.)
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
+
     options {
         timestamps()
         disableConcurrentBuilds()
